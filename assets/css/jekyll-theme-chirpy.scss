@@ -1,0 +1,40 @@
+---
+---
+
+@import "main";
+
+/* GitHub alert: IMPORTANT (Chirpy only ships tip / info / warning / danger) */
+
+:root[data-bs-theme="light"] {
+  --prompt-important-bg: #f3e8ff;
+  --prompt-important-icon-color: #8250df;
+}
+
+:root[data-bs-theme="dark"] {
+  --prompt-important-bg: rgb(60 35 110 / 80%);
+  --prompt-important-icon-color: #bc8cff;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-bs-theme]) {
+    --prompt-important-bg: #f3e8ff;
+    --prompt-important-icon-color: #8250df;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) {
+    --prompt-important-bg: rgb(60 35 110 / 80%);
+    --prompt-important-icon-color: #bc8cff;
+  }
+}
+
+blockquote.prompt-important {
+  background-color: var(--prompt-important-bg);
+}
+
+blockquote.prompt-important::before {
+  content: "\f06a";
+  color: var(--prompt-important-icon-color);
+  font: var(--fa-font-solid);
+}
