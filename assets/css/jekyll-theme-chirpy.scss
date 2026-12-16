@@ -39,3 +39,19 @@ blockquote.prompt-important::before {
   color: var(--prompt-important-icon-color);
   font: var(--fa-font-solid);
 }
+
+/* Markdown tables: wrap cell text so tables fill the content width without horizontal scrolling */
+
+.table-wrapper {
+  overflow-x: visible;
+
+  > table {
+    width: 100%;
+
+    thead th,
+    tbody tr td {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+}
