@@ -6,10 +6,11 @@ tags: []
 private: false
 ---
 
-# C++ 期末知识点总梳理（9 份课件合订版）
+# C++ 期末知识点总梳理（10 份课件合订版）
 
-> 覆盖课件：`1-datatype`、`2-expression-1`、`3-expression-2`、`4-pointer`、`5-OO`、第 11 周、第 13 周、第 14 周、第 17 周，共 9 份。
+> 覆盖课件（按周次）：第 1 周 `DataType第一周课件`、第 2 周 `表达式-语句第二周  课件`、第 4–5 周 `C++(part1)-第四五周`、第 7 周 `C++(part1)-指针第7周`、第 10 周 `C++第10周`、第 11 周 `C++第11周`、第 13 周 `C++第13周`、第 14 周 `第14周课件 (2)`、第 15 周 `第15周课件`、第 17 周 `第17周课件`，共 10 份。
 > 按知识逻辑重组为 12 个部分，不按课件顺序。默认以 C++17 为基线，C++20 特性单独标注。少部分「补充」为课件外扩展。
+> 各小节标题括号内标注来源周次：第 1 周 = DataType 第一周课件；第 2 周 = 表达式-语句第二周课件；第 4–5 周 = C++(part1)-第四五周课件；第 7 周 = 指针第 7 周课件；第 10 周 = C++第10周；第 11 周 = C++第11周；第 13 周 = C++第13周；第 14 周 = 第14周课件；第 15 周 = 第15周课件；第 17 周 = 第17周课件。
 
 ## 目录
 
@@ -24,14 +25,14 @@ private: false
 9. 继承、虚函数与多态
 10. 模板与泛型编程
 11. 异常处理
-12. 运算符重载与 I/O 流
+12. 运算符重载、函数对象与 Lambda
 13. 附：高频易错速查
 
 ---
 
 ## 1. 数据类型与类型系统
 
-### 1.1 程序与数据基础
+### 1.1 程序与数据基础（第 1 周）
 
 - 程序组成要素：注释（C 风格 `/* */`、单行 `//`）、头文件包含、命名空间引入、`main` 函数。
 - **数据**：名（name）、值（value）、地址（address）、类型（type）、性质（const / constexpr…）；处理方式：算术 / 移位、逻辑、I/O。
@@ -39,7 +40,7 @@ private: false
 - **存储单位**：最小单位是 bit（0/1）；内存按字节划分、每个字节有地址。
 - **数据类型** = 编译器如何解读内存里的内容。
 
-### 1.2 基本类型与修饰符
+### 1.2 基本类型与修饰符（第 1 周）
 
 | 类型 | 可用修饰符 |
 |---|---|
@@ -53,7 +54,7 @@ private: false
   - `sizeof` 只作用于紧跟其后的一个表达式：`sizeof x + y` ≡ `sizeof(x) + y`。
   - 加括号的原因：类型可能带空格（`short int`、`struct node`），否则语法分析无法切分。
 
-### 1.3 整数
+### 1.3 整数（第 1 周）
 
 - 范围：`numeric_limits<T>::min()` / `max()`（`<limits>`）；`short` −32768~32767，`int` −2147483648~2147483647（32 位）；最高位是符号位。
 - 溢出：
@@ -65,7 +66,7 @@ private: false
   - 原则：做数学运算优先用有符号整型（哪怕业务上不会为负），不要混用有符号与无符号。
 - 固定宽度整数：`<cstdint>` 的 `intN_t` / `uintN_t`；`int8_t` / `uint8_t` 打印时会被当成字符，需要转换（如 `static_cast<int>`）。
 
-### 1.4 浮点数（IEEE 754）
+### 1.4 浮点数（IEEE 754，第 1 周）
 
 - 布局：`float` = 1 位符号 + 8 位阶码（偏移 127）+ 23 位尾数；`double` = 1 + 11（偏移 1023）+ 52。
   - 规格化值：`(-1)^s × 1.m × 2^(e - 127)`（以 float 为例）。
@@ -79,7 +80,7 @@ private: false
 - 特殊值：`inf`（如 `1/0.0`）、`NaN`（Not a Number）；用 `std::isnan` / `std::isinf` 检测（`<cmath>`）；NaN 与任何值比较（含自身）都是 false。
 - 比较陷阱：`0.3 == 0.2 + 0.1` 为 false，`9.8f == 9.8` 为 false；用 `fabs(a - b) < eps`；靠近 0 时相对误差失效，应使用绝对误差。
 
-### 1.5 bool 与 char
+### 1.5 bool 与 char（第 1 周）
 
 - `bool`：`true` 存 1，`false` 存 0；任何非 0 整数隐式转为 `true`。
   - 输出：`std::boolalpha` 打印 `true/false`，`std::noboolalpha` 恢复 `1/0`。
@@ -89,7 +90,7 @@ private: false
   - 转义字符：`\'`、`\"`、`\\`、`\n`、`\0`（空字符，C 字符串结束标志）。
   - `cin >>` 会跳过空白；`cin.get(ch)` 不跳过空白。`cin >> x;` 后缓冲区残留 `'\n'`，紧接着 `cin.get(c)` 会直接读到这个 `'\n'` 而不等待输入。
 
-### 1.6 类型系统与类型转换
+### 1.6 类型系统与类型转换（第 1 周）
 
 - 静态类型 vs 动态类型：C++ 编译期确定、运行期不变（静态）；Python 运行期确定（动态）。
 - 强类型 vs 弱类型：C++ 是强类型，但保留部分隐式转换（JS 是弱类型）。
@@ -102,7 +103,7 @@ private: false
   - `using` 比 `typedef` 直观，且支持模板别名（typedef 做不到）；
   - 命名习惯：类型别名首字母大写；用途：屏蔽平台差异、简化长类型、减少手误；但不要滥用。
 
-### 1.7 auto 类型推导
+### 1.7 auto 类型推导（第 1 周、第 17 周）
 
 - `auto` 是类型占位符，由初始化表达式推导，**必须初始化**（`auto b;` 报错）。
 - 收益：简化迭代器/嵌套模板类型、强制初始化、无隐式转换、底层类型修改后不用改上层代码。
@@ -110,7 +111,7 @@ private: false
 - 范围 for：`for (auto v : vec) v = v * 2;` 改的是副本；改元素要用 `auto&`；只读用 `const auto&`。
 - 与 `{}` 的坑：`auto x{1}` 在 C++11/14 推导为 `std::initializer_list<int>`，C++17 起推导为 `int`；`auto x = {1, 2, 3}` 推导为 `initializer_list<int>`。
 
-### 1.8 const vs constexpr
+### 1.8 const vs constexpr（第 1 周、第 13 周）
 
 | | 初始化器 | 求值时机 | 用途 |
 |---|---|---|---|
@@ -145,7 +146,7 @@ constexpr int x = a[1].x;   // x = 1，编译期得出
 
 ## 2. 表达式、运算符与语句
 
-### 2.1 求值规则总览
+### 2.1 求值规则总览（第 2 周、第 4–5 周）
 
 - 表达式 = 操作数（operand）+ 运算符（operator）；求值规则：优先级 → 结合性 → 类型转换 → 求值顺序。
 - 优先级/结合性例子：
@@ -165,14 +166,14 @@ constexpr int x = a[1].x;   // x = 1，编译期得出
   - 移位 `<<`、`>>`：左侧先于右侧（C++17）。
 - 综合例子：`x=10, y=3, d=2.0`，`d + x/y*d + ++y` ≡ `(d + ((x/y)*d)) + (++y)` = `2.0 + 3*2.0 + 4` = `12.0`（`x/y` 是整数除法，为 3）。
 
-### 2.2 算术运算符
+### 2.2 算术运算符（第 2 周、第 4–5 周）
 
 - `%` 只能用于整数类型，不能用于浮点；`int / int` 结果仍是 int，直接舍去小数部分。
 - `1/0` 是 UB；`1/0.0` 按 IEEE 754 得 inf。
 - `-7 % 2 == -1`（符号随被除数）→ 判奇数要写 `(x % 2) != 0`，不要写 `(x % 2) == 1`。
 - `++` / `--` 只能用于变量（`++5`、`5--` 非法）；**同一条语句中不要既修改又读取同一变量**。
 
-### 2.3 条件运算符 `?:`
+### 2.3 条件运算符 `?:`（第 2 周、第 4–5 周）
 
 - 唯一的三目运算符；**只求值一个分支**。
 - 类型规则：两个分支类型相同，或能隐式转换成公共类型；否则手动转换或改 `if-else`。
@@ -180,20 +181,20 @@ constexpr int x = a[1].x;   // x = 1，编译期得出
 - 嵌套右结合（就近原则）：`x > 0 ? 1 : x == 0 ? 0 : -1`；复杂嵌套可读性差，改 `if-else`。
 - 适用场景：变量初始化二选一、赋值二选一、函数实参/返回值二选一、输出二选一；也便于把变量声明为 `constexpr`。
 
-### 2.4 逗号表达式
+### 2.4 逗号表达式（第 2 周、第 4–5 周）
 
 - `<exp1>, <exp2>, ..., <expn>`：从左到右求值，整个表达式的值是 `<expn>` 的值；`<expn>` 为左值则整个表达式为左值。
 - `d = (a = 1, b = a + 2, c = b + 3);` → d = 6。
 - 分清声明与逗号：`int z = (x, y);`（逗号表达式） vs `int z = x, y;`（声明 z 和 y） vs `int (z = x), y;`；函数实参里的逗号是分隔符不是逗号运算符。
 
-### 2.5 关系与逻辑
+### 2.5 关系与逻辑（第 2 周、第 4–5 周）
 
 - 布尔变量不要写 `b1 == false`，直接写 `!b1`。
 - 浮点比较陷阱见 1.4。
 - `!x > y` ≡ `(!x) > y`（`!` 优先级高于关系运算符）；`&&` 优先级高于 `||`；拿不准就加括号。
 - 短路：`p && p->x` 当 p 为空时不会求值右侧；`value1 || value2 && value3` 按 `value1 || (value2 && value3)` 结合。
 
-### 2.6 位运算
+### 2.6 位运算（第 2 周、第 4–5 周）
 
 - `~`（按位取反，单目）、`&`（与）、`|`（或）、`^`（异或）。
 - 规律：与全 0 得 0、与全 1 不变；`x ^ x = 0`、`x ^ 0 = x`；异或两次还原。
@@ -204,13 +205,13 @@ constexpr int x = a[1].x;   // x = 1，编译期得出
   - `enum` 位枚举 + 手写位运算（配合 `constexpr operator|` 才能用于 case）。
   - 对比：原生位运算 vs bitset（运算符 vs 成员函数；极致省空间 vs 省时间；灵活 vs 集成）。
 
-### 2.7 赋值与初始化
+### 2.7 赋值与初始化（第 2 周、第 4–5 周）
 
 - 左值：可放在赋值号左边、具有存储空间的表达式；赋值时右值转换为左值的类型。
 - 初始化 vs 赋值：`int x{};` 零初始化为 0；`std::cin >> x;` 用输入覆盖。
 - `int x = 1, 2, 3;` 编译错；`int x; x = (1, 2, 3);` 合法（x = 3）。
 
-### 2.8 cout / cin 与缓冲区
+### 2.8 cout / cin 与缓冲区（第 2 周、第 4–5 周）
 
 - `cout` 是 `ostream` 类的全局对象；`<<` 是重载的流插入运算符，返回 `ostream&`，支持链式输出：`cout << a << b`。
 - `endl` = 输出 `'\n'` + **刷新缓冲区**。
@@ -232,7 +233,7 @@ constexpr int x = a[1].x;   // x = 1，编译期得出
 
 - 典型坑：`cin >> x` 之后紧接 `getline` / `cin.get` 会读到残留的 `'\n'`，要先 `cin.ignore()` 或 `cin.get()` 吃掉。
 
-### 2.9 语句与控制流
+### 2.9 语句与控制流（第 2 周、第 4–5 周）
 
 - `if / else`：
   - `else` 与最近的未配对 `if` 结合（dangling else），建议总加 `{}`；
@@ -252,12 +253,12 @@ constexpr int x = a[1].x;   // x = 1，编译期得出
 
 ## 3. 函数
 
-### 3.1 函数基础
+### 3.1 函数基础（第 4–5 周）
 
 - 函数声明（原型）与定义分离；定义不能嵌套；先声明后使用。
 - 调用机制：建立被调函数栈空间 → 参数传递 → 保存调用者运行状态 → 控制转移。
 
-### 3.2 栈帧（stack frame）与调用过程
+### 3.2 栈帧（stack frame）与调用过程（第 4–5 周）
 
 - 栈向低地址增长；`ebp` = 当前栈帧基址（固定），`esp` = 栈顶（动态移动）。
 - 局部变量默认分配在 `ebp ~ esp` 之间 → 函数返回后栈空间自动回收（局部变量失效）。
@@ -270,7 +271,7 @@ constexpr int x = a[1].x;   // x = 1，编译期得出
 - 递归 = 反复压栈调用自身。
 - 值传递形参是实参的副本（改形参不影响实参）；引用传递形参是实参的别名（直接改实参）。
 
-### 3.3 参数传递与参数扩展
+### 3.3 参数传递与参数扩展（第 4–5 周）
 
 - 值传递 `T x`、引用传递 `T& x`、常量引用 `const T& x`（大对象只读，推荐）。
 - **数组作参数退化为指针**：丢失长度，需显式另传 `void f(int a[], int n)`；模板非类型参数可保留长度；现代 C++ 用 `std::array` / `std::vector`。
@@ -284,7 +285,7 @@ constexpr int x = a[1].x;   // x = 1，编译期得出
   - 顺序**从右到左、不能间断**（`void f(int a, int b = 1, int c = 2);`）；
   - 与重载配合：`void f(int); void f(int, int = 2);` 之后 `f(1)` 二义（ambiguous）。
 
-### 3.4 函数重载、名字修饰与 extern "C"
+### 3.4 函数重载、名字修饰与 extern "C"（第 4–5 周）
 
 - 规则：同名，参数列表不同（个数、类型、顺序）；**返回值类型不能作为区分重载的依据**（`int getValue(); double getValue();` 错误）。
 - 匹配顺序：严格匹配 → 内部（标准）转换 → 用户定义转换。
@@ -292,14 +293,14 @@ constexpr int x = a[1].x;   // x = 1，编译期得出
 - 实现基础：名字修饰（name mangling），`spiff(int)` → 类似 `_spiff_i`，`spiff(double, double)` → 类似 `_spiff_d_d`；靠符号表记录。
 - `extern "C"`：按 C 的命名规则导出，用于 C++ 调用 C 库函数（C 无重载）；C 与 C++ 混合编程。
 
-### 3.5 inline 函数
+### 3.5 inline 函数（第 4–5 周）
 
 - 目的：提高可读性 + 提高效率；对象是调用频繁的小段代码；实现：编译系统为 inline 函数创建一段代码，每次调用用代码替换。
 - 只是对编译系统的**提示**（由编译器控制）：大函数、含循环/switch、取函数地址（函数指针）、递归等通常不内联；`static` 函数与 inline 在链接性上有区别（recompile/link vs rebuild）。
 - 缺点：增大目标代码（object code）、病态换页（thrashing）、降低指令缓存（instruction cache）命中率。
 - inline 函数、模板、类型定义可放头文件（ODR 例外，见 6.4）。
 
-### 3.6 constexpr 函数
+### 3.6 constexpr 函数（第 4–5 周、第 13 周）
 
 - 详见 1.8 / 1.9：C++11 的 constexpr 函数体基本只能一条 `return`；C++14 放宽为可多条语句、循环、分支。
 
@@ -307,13 +308,13 @@ constexpr int x = a[1].x;   // x = 1，编译期得出
 
 ## 4. 内存、指针与引用
 
-### 4.1 三种存储方案
+### 4.1 三种存储方案（第 7 周）
 
 - 自动变量：栈，进入代码块分配，退出自动销毁，LIFO。
 - 静态变量：静态内存区，程序启动分配、程序结束释放。
 - `new` 动态内存：堆，什么时候 new 什么时候分配、什么时候 delete 什么时候释放，和函数作用域无关。
 
-### 4.2 指针基础
+### 4.2 指针基础（第 7 周）
 
 - 定义：`int *p;`；`int *p, q;` → p 是指针，q 是 int；`int *p, *q;` 都是指针；`using Pointer = int*; Pointer p, q;` 都是指针。
 - 操作符：`&` 取地址、`*` 间接取内容：`p = &x; *p = 1000;`。
@@ -329,7 +330,7 @@ constexpr int x = a[1].x;   // x = 1，编译期得出
   - 特例 `char*`：`char str[] = "hello"; char *pc = str;` → `cout << pc` 输出 `hello`，`cout << *pc` 输出 `h`，`cout << (void*)pc` 输出地址。
 - `void*`：只管理地址的通用指针，任何对象指针可赋值；解引用必须先强转 `*(int*)vp`；`memset(void*, ...)`、`memcpy` 用 `void*`；现代 C++ 优先用模板 / `std::fill`。
 
-### 4.3 const 与指针
+### 4.3 const 与指针（第 7 周）
 
 | 写法 | 名称 | 改 `*p` | 改 `p` |
 |---|---|---|---|
@@ -341,7 +342,7 @@ constexpr int x = a[1].x;   // x = 1，编译期得出
 - 形参写 `const int*` → 函数内只读、消除副作用；原则 "Use const whenever possible"。
 - 区分 `int * const r = &a;`（指针常量）与 `int &r = a;`（引用）：引用一旦绑定不能改指向，`r = b` 是赋值不是改绑。
 
-### 4.4 引用
+### 4.4 引用（第 7 周）
 
 - `int &r = a;`：引用必须初始化；与被引用变量共享内存；`r = b;` 是给 a 赋值；`r = 0;` 令 a = 0。
 - 与指针对比：
@@ -359,7 +360,7 @@ constexpr int x = a[1].x;   // x = 1，编译期得出
   - `int max1(...)` 按值返回 → 不能赋值；
   - 常见于 `>>`、`<<`、`++`、`=`、`[]` 等运算符重载返回引用。
 
-### 4.5 数组与指针
+### 4.5 数组与指针（第 7 周）
 
 - `a[i]` ≡ `*(a+i)` ≡ `p[i]`；`&a[i]` ≡ `a+i` ≡ `p+i`；`p = &a[0]` ≡ `p = a;`。
 - `sizeof(A)`（整个数组字节数） vs `sizeof(A+1)`（`A` 退化为指针后的指针大小）。
@@ -380,20 +381,20 @@ char s2[][8] = {"C++", "PASCAL", "FORTRAN"};   // 二维数组：每行 8 字节
 
 `s1` 每行长度可变、各行独立；`s2` 每行定长 8、整体连续。
 
-### 4.6 结构体与指针、多级指针
+### 4.6 结构体与指针、多级指针（第 7 周）
 
 - `(*p).x` ≡ `p->x`；`*p.x` 实际是 `*(p.x)`（`.` 优先级更高）。
 - 结构体作函数参数是大块数据拷贝 → 传指针或 `const T&`；结构指针用 `->` 访问成员。
 - 多级指针：`void swap(char **p1, char **p2) { char *tmp = *p1; *p1 = *p2; *p2 = tmp; }`，调用 `swap(&p1, &p2);`（p1、p2 是 `char*` 变量）。
   - 若 `char p1[] = "abcd";`，`&p1` 类型是 `char(*)[5]`，不能直接配 `char**`——可另设 `char *q1 = p1, *q2 = p2; swap(&q1, &q2);`。
 
-### 4.7 main 函数参数
+### 4.7 main 函数参数（第 7 周）
 
 - `int main(int argc, char *argv[], char *env[])`：argc 参数个数；argv 命令行参数；env 环境变量。
 - 例：`ping -t 192.168.0.1` → argc = 3，argv[0..2] = `ping`、`-t`、`192.168.0.1`。
 - 标准形式：`int main()`、`int main(int argc, char *argv[])`。
 
-### 4.8 动态对象 new / delete
+### 4.8 动态对象 new / delete（第 11 周、第 17 周）
 
 - `new A` 三步：在堆中申请 `sizeof(A)` 大小 → 调 `A` 的默认构造函数 → 返回地址赋给 p；
 - `new A(1)`：调 `A::A(int)`；
@@ -452,7 +453,7 @@ private:
   - 通常同时重载 `operator*` 才像指针。
 - 补充（课件外）：C++11 起 `auto_ptr` 已被弃用，由 `unique_ptr`、`shared_ptr` 取代。
 
-### 4.10 可变参数与格式化串（4-pointer）
+### 4.10 可变参数与格式化串（第 7 周）
 
 - C 风格：`void MyPrint(char *s, ...)`；`va_list marker; va_start(marker, s); ... va_arg(marker, double) ... va_end(marker);`
 - x86 下宏实现：`typedef char* va_list;`、`_INTSIZEOF(x)` 按 int 对齐向上取整、`va_arg(ap, t)` 以 `_INTSIZEOF(t)` 步进并强转 `t*` 取值。
@@ -462,7 +463,7 @@ private:
 
 ## 5. 复合类型：数组、结构体、联合
 
-### 5.1 数组
+### 5.1 数组（第 4–5 周）
 
 - 相同类型、连续存储；`typeName arrayName[arraySize];`。
 - 初始化：
@@ -477,7 +478,7 @@ private:
   - `char s2[] = {'a','b','c'}; cout << s2;` 有坑（无结束符）；补 `'\0'` 才安全。
 - 示例用途：嵌入式/实时系统、高性能数值计算、与 C/系统 API 交互、编译期固定大小查找表。
 
-### 5.2 结构体 struct
+### 5.2 结构体 struct（第 4–5 周）
 
 - 成员访问 `.`；支持初始化、传参、返回、赋值、默认成员初始化、聚合初始化、临时对象、嵌套结构体（`Company::Employee`）。
 - **内存对齐**：
@@ -487,7 +488,7 @@ private:
   - 手动调整：`__declspec(align(8))` 强制指定对齐；`#pragma pack(n)` 修改/关闭对齐。
   - 直观例（x86-64）：`struct { char c; int i; };` → 8 字节（c 后补 3 字节）；`struct { char c; double d; };` → 16 字节。
 
-### 5.3 联合 union
+### 5.3 联合 union（第 4–5 周）
 
 - 所有成员**共享同一块存储空间**；同一时刻只有一个成员有效；大小 = 最大成员大小（并按最大对齐取整）。
 - 用途：
@@ -518,14 +519,14 @@ FIGURE figures[100];
 
 ## 6. 程序结构：多文件、链接性、命名空间、头文件与模块
 
-### 6.1 单独编译与链接
+### 6.1 单独编译与链接（第 4–5 周、第 7 周）
 
 - 多文件分别编译，再由链接器合成可执行程序；声明与定义分离。
 - ODR（单一定义规则）：同一名称在整个程序中至多只能有一处定义（类、inline 函数、模板等有例外）。
 - 函数链接性：默认外部链接；`static` 函数 = 内部链接（仅当前 .cpp 可见）。
 - 语言链接性：C++ 会做 name mangling（见 3.4）；`extern "C"` 按 C 方式命名，供 C/C++ 混合编程。
 
-### 6.2 存储持续性、作用域、链接性
+### 6.2 存储持续性、作用域、链接性（第 4–5 周）
 
 | 维度 | 含义 | 种类 |
 |---|---|---|
@@ -541,7 +542,7 @@ FIGURE figures[100];
 - `extern`：引用声明——只声明不分配内存、不能写初始化；`extern double a = 3.14;` 带初始化实际上变成了定义（全程序只能有一处）。
 - 同名隐藏：局部变量隐藏全局变量；内层代码块隐藏外层；`::name` 强制访问全局版本。
 
-### 6.3 命名空间
+### 6.3 命名空间（第 7 周）
 
 - `namespace A { ... }`；同工程、甚至不同文件可以多次打开同一命名空间。
 - 访问方式：
@@ -556,7 +557,7 @@ FIGURE figures[100];
   - 导入名字的顺序：全限定名 > using 声明。
 - 解决的问题：大型项目多库、多文件的名字冲突。
 
-### 6.4 头文件
+### 6.4 头文件（第 7 周）
 
 - `#include` 是预处理文本包含：`#include <xxx>` 系统/标准库/第三方库；`#include "xxx.h"` 自己项目的本地头文件。
 - 头文件内容（遵循 ODR）：
@@ -569,7 +570,7 @@ FIGURE figures[100];
   - 传统头文件保护宏：`#ifndef XXX_H` / `#define XXX_H` / … / `#endif`；
   - 现代方案：`#pragma once`。
 
-### 6.5 C++20 模块
+### 6.5 C++20 模块（第 10 周）
 
 - 头文件的问题：文本包含导致重复解析，易受宏和包含顺序影响。
 - 模块：显式导出接口，使用者导入已编译的接口信息：
@@ -582,7 +583,7 @@ FIGURE figures[100];
 
 ## 7. 类与对象：封装、构造析构、静态成员、友元
 
-### 7.1 OOP 动机与基本概念
+### 7.1 OOP 动机与基本概念（第 10 周）
 
 - non-OO 的 Stack：`st1.top = -1; st2.top = -1; push(st1, 12);` —— 每个调用都必须记得初始化，且 `st1.buffer[2] = -1;` 能绕过检查 → 数据和操作分离、缺乏保护。
 - OO 方案：数据 `private`、操作 `public`、构造自动初始化：`class Stack { private: int top; int buffer[STACK_SIZE]; public: Stack() { top = -1; } bool push(int i); bool pop(int& i); };` → `st1.push(12); st1.pop(x);`
@@ -599,7 +600,7 @@ FIGURE figures[100];
   - 外部质量：正确性 Correctness、效率 Efficiency、健壮性 Robustness、可靠性 Reliability、可用性 Usability、可复用性 Reusability；
   - 内部质量：可读性 Readability、可维护性 Maintainability、可移植性 Portability。
 
-### 7.2 构造函数
+### 7.2 构造函数（第 10 周）
 
 - 描述：与类同名、无返回类型；创建对象时自动调用，不可直接调用；可重载。
 - 默认构造函数：无参；类中未提供任何构造函数时编译器自动提供；**一旦自定义构造函数，不再提供默认构造函数**。
@@ -613,7 +614,7 @@ FIGURE figures[100];
   - `A b[5] = { A(), A(1), A("abcd"), 2, "xyz" };` → 显式构造与隐式转换混用；
   - `void process(A value); process(1);` ❌；`process(A(1));` ✅ 明确表达转换意图。
 
-### 7.3 成员初始化表
+### 7.3 成员初始化表（第 10 周）
 
 - 执行顺序：**先于构造函数体**执行；初始化顺序按**类中数据成员的声明次序**（不是初始化表的书写顺序）。
 - 必须用初始化表：`const` 成员、引用成员、没有默认构造函数的对象成员。
@@ -636,7 +637,7 @@ public:
 - 就地成员初值（C++11）：`int x = 0;`、`struct S { int x = 0; S() = default; explicit S(int v) : x(v) {} };`
 - 统一初始化（花括号）：`int x{0}; std::vector<int> v{1,2}; S s{1};` —— 相对 `()` / `=` 的差异是**窄化检查**（`int c{d};` 报错），并避免 most vexing parse。
 
-### 7.4 析构函数
+### 7.4 析构函数（第 10 周）
 
 - `~类名()`：对象消亡时系统自动调用；可定义为 `private`。
 - RAII（Resource Acquisition Is Initialization）vs GC：
@@ -645,7 +646,7 @@ public:
   - `void destroy() { delete this; }`（不推荐）；
   - 更好：`static void free(A *p) { delete p; }` → `A::free(p);`
 
-### 7.5 静态成员
+### 7.5 静态成员（第 13 周）
 
 - 问题：同一类的不同对象如何共享变量？全局变量缺乏数据保护 + 名字污染 → 静态成员。
 - **静态成员变量**：
@@ -657,7 +658,7 @@ public:
   - 遵循类访问控制；可用 `A::f()` 或 `a.f()`（"类也是对象"）。
 - 类模板的静态成员属于实例化后的类（`Stack<int>` 与 `Stack<double>` 各有一份）。
 
-### 7.6 单件模式 singleton
+### 7.6 单件模式 singleton（第 13 周）
 
 ```cpp
 class singleton {
@@ -678,7 +679,7 @@ singleton* singleton::m_instance = NULL;
 - 构造、拷贝构造 protected → 外部不能 new、不能拷贝；只能通过 `instance()` 懒汉式取唯一实例。
 - 资源控制原则：**谁创建，谁归还** → `destroy()`。
 
-### 7.7 友元 friend
+### 7.7 友元 friend（第 13 周、第 14 周）
 
 - 动机：类外部不能访问 private 成员；只用 public 方法访问会降低效率、缺乏灵活性（例：`multiply(Matrix&, Vector&, Vector&)` 要直接访问 `p_data`）。
 - 三种形式：`friend void func();`（友元函数）、`friend class B;`（友元类）、`friend void C::f();`（友元类成员函数）。
@@ -699,7 +700,7 @@ void clobber(Base &b)  { b.prot_mem = 0; }         // ❌ 不能访问 Base 的 
 ```
 - 定位：数据保护与存取效率之间的折中。
 
-### 7.8 接口设计原则
+### 7.8 接口设计原则（第 13 周）
 
 - 避免将数据成员放在公开接口中；接口要**完备且最小化**。
 - `AccessLevels` 的 Get/Set 矩阵：
@@ -728,7 +729,7 @@ void clobber(Base &b)  { b.prot_mem = 0; }         // ❌ 不能访问 Base 的 
 
 ## 8. 对象生命周期：拷贝、移动、赋值
 
-### 8.1 拷贝构造函数
+### 8.1 拷贝构造函数（第 11 周）
 
 - 形式：`A(const A& a);` —— 用同类对象初始化新对象时自动调用。
 - 三个典型调用时机：
@@ -761,7 +762,9 @@ public:
   自定义拷贝构造时 `a` 不会自动拷贝，而是调用 `A::A()` 默认构造 → `b2.z == 1` 但 `b2.a.x == 0`。
   修复：`B(const B& b) : a(b.a) { z = b.z; }`。（用默认拷贝构造就没有这个问题。）
 
-### 8.2 右值引用与值类别
+- 拷贝赋值运算符 `operator=`（默认逐成员、深拷贝、自我赋值 / 证同测试）见 12.4。
+
+### 8.2 右值引用与值类别（第 11 周）
 
 - 左值 lvalue：有身份、可继续使用的对象（变量、`*p`、`a[0]`、返回引用的函数）；右值 rvalue：临时对象、字面量、非引用返回值。
 - 细分：prvalue（纯右值，如 `string("test")`、`generate()` 的返回值）、xvalue（将亡值，`std::move(x)` 的结果）。
@@ -783,7 +786,7 @@ void handle(int&& rvalue) { process(rvalue); }  // ❌ rvalue 是左值，匹配
 - `std::move(x)` 不移动任何东西，只是把 `x` 转成右值引用（xvalue）；需要你保证之后不再使用 x。
 - `const string& name = generate();` ✅ 与 `string&& name = generate();` ✅ 都能延长临时对象生命周期。
 
-### 8.3 移动构造函数
+### 8.3 移动构造函数（第 11 周）
 
 - 形式：`A(A&& other);`
 ```cpp
@@ -816,7 +819,7 @@ const Empty* operator&() const;  // const 取地址
 
 ## 9. 继承、虚函数与多态
 
-### 9.1 继承机制与单继承
+### 9.1 继承机制与单继承（第 13 周）
 
 - 作用：基于目标代码的复用、对事物分类、以层次结构描述问题、增量开发；派生类是基类的具体化。
 - 语法：`class Undergraduate_Student : public Student { ... };`
@@ -830,7 +833,7 @@ const Empty* operator&() const;  // const 取地址
 - 继承构造函数（C++11）：`class B : public A { public: using A::A; };`
 - 基类的声明次序决定多继承时构造/析构函数的调用次序与数据成员的存储安排。
 
-### 9.2 构造与析构次序
+### 9.2 构造与析构次序（第 13 周）
 
 - 构造顺序：**基类构造函数 → 成员对象的构造函数 → 派生类构造函数体**。
 - 析构顺序：与构造相反（派生类析构体 → 成员对象析构 → 基类析构）。
@@ -855,7 +858,7 @@ B b3(0,1);  // A::A(int) + B::B(int,int)
 - 成员对象同理：`B b3(1,2)` 带 `: a(m1)` 调 `A::A(int)`；`B b1;` 调 `A::A()`。
 - 拷贝构造同理：`B(const B&)` 初始化表没写 `a(b.a)` 时，成员对象走默认构造（见 8.1）。
 
-### 9.3 类型相容与赋值相容
+### 9.3 类型相容与赋值相容（第 13 周）
 
 设 `class B : public A`：
 
@@ -870,7 +873,7 @@ B b3(0,1);  // A::A(int) + B::B(int,int)
 
 - 通过 `A&` / `A*` 调用函数时：非虚函数按静态类型（`A::f`）；虚函数按实际对象类型分派。
 
-### 9.4 静态绑定 vs 动态绑定
+### 9.4 静态绑定 vs 动态绑定（第 13 周）
 
 - 前期绑定（Early Binding）：编译期，依据对象静态类型；效率高、灵活性差（C++ 默认）。
 - 后期绑定（Late Binding）：运行期，依据对象实际类型；灵活性高、效率低；需显式 `virtual`。
@@ -882,7 +885,7 @@ B b3(0,1);  // A::A(int) + B::B(int,int)
   4. 构造函数不能是虚函数；
   5. 析构函数可以（往往也应该是）虚函数。
 
-### 9.5 虚函数表 vtable
+### 9.5 虚函数表 vtable（第 13 周、第 14 周）
 
 - 每个多态类有一张**虚函数表**（vtable），表项是该类各虚函数的入口地址；同类多个对象共享同一张表，对象内存中多出一个指向它的指针（vptr）。
 - 例（第 13 周）：`A` 有 `virtual f(), virtual g(), h()`；`B` 重定义 `f`、`h`：
@@ -891,7 +894,7 @@ B b3(0,1);  // A::A(int) + B::B(int,int)
 - 课件的手工模拟：`(**((char *)p - 4))(p)`（取出 vptr、解引用取表项、以 p 为 this 调用）；第 14 周另有 `char *q = *((char *)p_a1 - 4); (*q)(p_a1, *q + 4);`
 - 要点：**vtable 只存函数入口地址，不存缺省参数值**（所以缺省参数只能静态绑定，见 9.11）。
 
-### 9.6 构造 / 析构期间调用虚函数
+### 9.6 构造 / 析构期间调用虚函数（第 14 周）
 
 - 在基类构造函数里调用虚函数，调用的是**基类版本**（派生类尚未构造，vptr 还指向基类 vtable）——"直到构造函数返回之后，对象方可正常使用"。
 - 经典题：
@@ -914,7 +917,7 @@ p->f();  p->g();  p->h();
 - 第二个例子：`class B : public A { public: void f() { g(); } void g(); };` `A* p = &b; p->f();` → `B::f` → `g()` 在 B 作用域找到 `B::g`（隐藏 A::g、非虚）→ `B::g`。
 - 同理：析构期间虚调用也解析为"当前正在析构的类"的版本（标准行为）。
 
-### 9.7 override 与 final（C++11）
+### 9.7 override 与 final（C++11，第 14 周）
 
 ```cpp
 struct B {
@@ -934,7 +937,7 @@ struct D : B {
 
 - `override`：让编译器检查确实覆盖了基类虚函数；`final`：禁止后续派生类再覆盖。
 
-### 9.8 访问控制细节
+### 9.8 访问控制细节（第 14 周）
 
 - 虚函数调用的访问权限**编译期按静态类型检查**：
 
@@ -945,7 +948,7 @@ D d; d.f();          // ✅ 检查 D::f，是 public
 B* pb = &d; pb->f(); // ❌ 编译期按 B::f 检查，B::f 是 protected，类外不可访问
 ```
 
-### 9.9 纯虚函数与抽象类
+### 9.9 纯虚函数与抽象类（第 14 周）
 
 - 纯虚函数：`virtual int f() = 0;`，只给声明不给实现（"not there"）。
 - 抽象类：至少包含一个纯虚函数 → **不能用于创建对象**；为派生类提供框架，派生类必须提供所有纯虚函数的实现。
@@ -966,14 +969,14 @@ for (int i = 0; i < num_of_figures; i++) a[i]->display();
   - 客户端：`AbstractFactory* fac = (style == MAC) ? new MacFactory : new WinFactory; Button* button = fac->CreateButton(); Label* label = fac->CreateLabel();`
   - 一套接口、多个平台产品族，切平台只换工厂。
 
-### 9.10 虚析构函数
+### 9.10 虚析构函数（第 14 周）
 
 - `B* p = new D; delete p;`：
   - 若 `~B()` 非虚 → 只调用 `B::~B()`，`D` 的成员（如 `mystring name` 或 `mystring*`）不会被析构 → 资源泄漏 / UB；
   - 令基类析构为虚：`virtual ~B() = default;` → `delete p` 先调 `D::~D()`，再自动调 `B::~B()`。
 - 规律：将作为多态基类使用的类，析构函数应为虚函数。
 
-### 9.11 继承设计原则与缺省参数
+### 9.11 继承设计原则与缺省参数（第 14 周）
 
 - public 继承必须是真正的 **is-a** 关系。
 - **不要定义与继承而来的非虚成员函数同名的成员函数**：
@@ -1013,7 +1016,7 @@ A *p_a1 = &c; p_a1->f();   // 也输出 0（C::f 没给缺省值，仍用 A 的 
   - 原因：vtable 只记录函数入口地址，缺省实参在编译期按指针静态类型确定，函数体却动态绑定到 `B::f`；
   - 规则：缺省参数不要在派生类中重定义（要么不用，要么两边保持一致）。
 
-### 9.12 多继承与虚基类
+### 9.12 多继承与虚基类（第 14 周）
 
 - 定义：`class 派生类 : [继承方式] 基类1, [继承方式] 基类2, ... { ... };`
   - 继承方式及访问控制规定同单继承；派生类拥有所有基类的所有成员。
@@ -1055,14 +1058,14 @@ printBSTArray(cout, bBSTArray, 10);   // ❌ 错误
 
 ## 10. 模板与泛型编程
 
-### 10.1 为什么需要模板
+### 10.1 为什么需要模板（第 4–5 周、第 17 周）
 
 - 宏 `#define max(a,b) ((a)>(b)?(a):(b))`：只能简单功能、没有类型检查；
 - 函数重载：每个类型都要写一遍，函数太多、维护困难；
 - 函数指针（`void sort(void*, unsigned, unsigned, int (*cmp)(void*, void*))`）：需定义额外参数、大量指针运算、实现复杂、可读性差；
 - 模板 = 参数化模块 + **源代码复用机制**：对类/函数加类型参数，对不同类型实施相同操作；多态的一种形式（类属函数 + 类属类），目标：完全、清晰。
 
-### 10.2 函数模板
+### 10.2 函数模板（第 4–5 周、第 17 周）
 
 ```cpp
 template <typename T>
@@ -1091,7 +1094,7 @@ bool isEqual<const char*>(const char* a, const char* b) { return std::strcmp(a, 
   - 用途：性能/空间优化，如 `std::vector<bool>` 的位压缩特化。
   - 函数特化 vs 函数重载：特化依附于主模板；重载是独立的函数。
 
-### 10.3 类模板
+### 10.3 类模板（第 17 周）
 
 ```cpp
 template <class T>
@@ -1135,7 +1138,7 @@ void perfectTransfer(T&& arg) { process(std::forward<T>(arg)); }  // ✅
 - `transfer` 内直接 `process(arg)`：`arg` 有名有地址是左值 → 永远匹配 `const string&`（左值重载）。
 - `std::move` vs `std::forward`：`move` 无条件转右值；`forward` 按模板实参还原原始值类别。
 
-### 10.5 if constexpr（第 17 周 + 表达式）
+### 10.5 if constexpr（第 2 周、第 4–5 周、第 17 周）
 
 ```cpp
 template <typename T>
@@ -1154,7 +1157,7 @@ std::string autoToString(T val) {
   - `T = int`：等价于 `return std::to_string(val);`
 - 头文件：`<type_traits>`（`std::is_same_v`）。
 
-### 10.6 模板元编程（TMP）
+### 10.6 模板元编程（TMP，第 17 周）
 
 ```cpp
 template <int N>
@@ -1180,9 +1183,9 @@ std::cout << Fib<8>() << std::endl;
 
 ---
 
-## 11. 异常处理（第 17 周）
+## 11. 异常处理
 
-### 11.1 错误与异常
+### 11.1 错误与异常（第 17 周）
 
 - 错误分类：语法错误（编译系统发现）；逻辑错误（测试发现）；**异常（Exception）**：运行环境造成（内存不足、文件操作失败等）。
 - 异常特征：可以预见、无法避免；作用是提高程序**鲁棒性（Robustness）**。
@@ -1191,7 +1194,7 @@ std::cout << Fib<8>() << std::endl;
   - 程序结构不清楚；
   - 构造函数执行出现异常时无法用返回值通知。
 
-### 11.2 机制
+### 11.2 机制（第 17 周）
 
 ```cpp
 try { <语句序列> }
@@ -1206,7 +1209,7 @@ catch (<类型> [<变量>]) { <语句序列> }
   - `h()` 中 `throw "abcd";` 越过 `g()`，由 `f()` 的 `catch(char*)` 捕获；
   - 若沿调用链都未被捕获 → 由系统 abort（`std::terminate`）处理。
 
-### 11.3 异常类、捕获顺序与重抛
+### 11.3 异常类、捕获顺序与重抛（第 17 周）
 
 - 用类继承定义异常类体系：
 
@@ -1233,7 +1236,7 @@ inline void Assert(T exp, E e) {
 
 - 实现定位：不影响对象布局；正常路径几乎无开销，异常路径靠栈展开调用析构函数清理资源 → 所以必须配合 RAII。
 
-### 11.4 异常与资源泄漏（与 RAII 的联系）
+### 11.4 异常与资源泄漏（与 RAII 的联系，第 17 周）
 
 - 反例：
 
@@ -1249,9 +1252,402 @@ delete pa;
 
 ---
 
-## 12. 运算符重载与 I/O 流
+## 12. 运算符重载、函数对象与 Lambda
 
-### 12.1 重载 `<<` 输出自定义类
+### 12.1 多态总览：一名多用（第 15 周）
+
+- 多态：同一论域中一个元素可有多种解释，提高语言的灵活性。
+- C++ 中「一名多用」的三条路线：
+  - **函数重载**：名同、参数不同 → 编译期**静态绑定**（见 3.4）；
+  - **template**：类属（类型参数化）→ 编译期实例化（见第 10 章）；
+  - **虚函数**：同一函数接口、运行期按对象实际类型分派 → **动态绑定**（见第 9 章）。
+- 运算符重载是函数重载的直接延伸：为自定义类型定义 `operator#`，让 `a + b` 这类中缀写法对对象同样可用，本质仍是「名同参数不同」的静态绑定。
+
+### 12.2 运算符重载的规则与形式（第 15 周）
+
+- 动机：内建（built-in）类型的运算符语义由**编译器**决定；自定义数据类型的运算语义要由**程序员**给出。作用：提高可读性、可扩充性。
+- 实质：`a # b` 经编译器/链接器解析为 `operator#` 函数调用（需要做歧义控制、顺序与最佳匹配选择）。
+- 两种定义方式：
+  - **类成员函数**：隐含的 `this` 作为左操作数；
+  - **带类参数的全局函数**（常声明为 `friend`）：形参显式写出全部操作数。
+- 基本原则：
+  - **不能重载的运算符**：`.`、`.*`、`::`、`?:`（课件列出；补充：`sizeof`、`typeid` 等也不能）；
+  - 遵循原有语法：操作数个数（单目/双目）、优先级、结合性均不改变；
+  - 至少有一个操作数是用户自定义类型（`new`、`delete` 除外）——不能给两个内建类型再造新运算符。
+- `.*` 的用法（说明它为何不能重载）：`void (A::*p_f)(); p_f = &A::f; (a.*p_f)();` —— 类成员指针调用。
+- **双目运算符**：
+  - 成员形式：`<ret> operator#(<arg>)`，则 `a # b` ≡ `a.operator#(b)`；
+  - 全局（友元）形式：`<ret> operator#(<arg1>, <arg2>)`，则 `a # b` ≡ `operator#(a, b)`；
+  - 限制：`=`、`()`、`[]`（以及 `->`）**不能作为全局函数重载**，必须是成员函数。
+- 例：复数 `+` 的两种写法：
+
+```cpp
+class Complex {
+    double real, imag;
+public:
+    Complex() { real = 0; imag = 0; }
+    Complex(double r, double i) { real = r; imag = i; }
+    Complex operator+(Complex& x) {          // 成员形式：c = a.operator+(b);
+        Complex temp;
+        temp.real = real + x.real;
+        temp.imag = imag + x.imag;
+        return temp;
+    }
+};
+// 友元/全局形式：c = operator+(a, b);
+friend Complex operator+(Complex& c1, Complex& c2);
+Complex operator+(Complex& c1, Complex& c2) {
+    Complex temp;
+    temp.real = c1.real + c2.real;
+    temp.imag = c1.imag + c2.imag;
+    return temp;
+}
+Complex a(1, 2), b(3, 4), c;
+c = a + b;
+```
+
+- 例：枚举的自增与输出（`enum Day { SUN, MON, TUE, WED, THU, FRI, SAT };`）：
+
+```cpp
+Day& operator++(Day& d) { return d = (d == SAT) ? SUN : Day(d + 1); }
+ostream& operator<<(ostream& o, Day& d) {
+    switch (d) {
+    case SUN: o << "SUN" << endl; break;
+    case MON: o << "MON" << endl; break;
+    // ... 其余分支
+    }
+    return o;
+}
+```
+
+- 全局函数作补充：成员形式的左操作数必须是本类对象，想写 `10 + obj` 就要补全局版本：
+
+```cpp
+class CL {
+    int count;
+public:
+    friend CL operator+(int i, CL& a);
+    friend CL operator+(CL& a, int i);
+};
+obj + 10;   10 + obj;
+```
+
+- **永远不要重载 `&&` 和 `||`**：内建 `&&` 有短路求值（`if ((p != 0) && (strlen(p) > 10))` 左假则不求右）；重载后变成普通函数调用 `operator&&(expression1, expression2)`，两个实参都会求值，短路求值与求值顺序都丢了。
+- 返回对象的效率：以 `Rational operator*(const Rational& r) const` 为例：
+  - `return Rational(n * r.n, d * r.d);` —— 按值返回临时对象，正确简洁；
+  - `Rational *result = new Rational(...); return *result;` —— 内存泄漏（对象已构造但没人能 delete）；
+  - `static Rational result; result.n = n * r.n; result.d = d * r.d; return result;` —— 所有调用共用一个对象，`w = x*y*z` 连续运算相互覆盖；
+  - 课件原则：**「尽可能让事情有效率，但不是过度有效率」**。
+
+### 12.3 单目运算符重载与 `++a` / `a++`（第 15 周）
+
+- 成员形式 `<ret> operator#()`（`this` 隐含）；全局形式 `<ret> operator#(<arg>)`。
+- 前置与后置同名，靠一个 `int` **哑元参数（dummy argument）**区分；前置返回引用（左值），后置返回值（旧值临时对象）：
+
+```cpp
+class Counter {
+    int value;
+public:
+    Counter() { value = 0; }
+    Counter& operator++() {          // ++a：prefix，返回左值
+        value++;
+        return *this;
+    }
+    Counter operator++(int) {        // a++：postfix，哑元 int 区分
+        Counter temp = *this;
+        value++;
+        return temp;
+    }
+};
+```
+
+### 12.4 赋值运算符 `=` 与自我赋值（第 15 周；拷贝构造见 8.1）
+
+- 编译器自动生成的默认 `operator=`：**逐成员赋值**（member-wise assignment）；成员是对象时递归调用该成员类的 `operator=`。
+- **赋值运算符重载不能继承**：派生类的 `operator=` 隐藏基类版本（需要时用 `using Base::operator=` 引出，并显式调用 `Base::operator=(...)`）。
+- 约定：
+  - 形参 `const A&`；返回 `A&` 并 `return *this;`（支持 `a = b = c` 链式赋值，与内建语义一致）；
+  - 有指针成员时必须**深拷贝**，并做**证同测试**防自我赋值。
+- 深拷贝版本：
+
+```cpp
+class A {
+    int x, y;
+    char *p;
+public:
+    A(int i, int j, char *s) : x(i), y(j) {
+        p = new char[strlen(s) + 1];
+        strcpy(p, s);
+    }
+    virtual ~A() { delete[] p; }
+    A& operator=(A& a) {
+        if (this == &a) return *this;      // 证同测试：自己给自己赋值
+        x = a.x; y = a.y;
+        delete[] p;
+        p = new char[strlen(a.p) + 1];
+        strcpy(p, a.p);
+        return *this;
+    }
+};
+```
+
+- 变体（先分配、后释放）：`char *pOrig = p; p = new char[strlen(a.p)+1]; strcpy(p, a.p); delete[] pOrig; return *this;` —— 即使 `new` 失败，原对象仍完整。
+- 自我赋值 `s = s` 的陷阱：先 `delete[] p` 再读 `a.p` 就是野指针（idle pointer）/ 数据已被毁；必须先判断 `this == &rhs`。
+- Widget / Bitmap 写法：
+
+```cpp
+Widget& Widget::operator=(const Widget& rhs) {
+    if (this == &rhs) return *this;     // 证同测试 identity test
+    delete pb;
+    pb = new Bitmap(*rhs.pb);
+    return *this;
+}
+Widget& Widget::operator=(const Widget& rhs) {
+    Bitmap* pOrig = pb;
+    pb = new Bitmap(*rhs.pb);
+    delete pOrig;
+    return *this;
+}
+```
+
+- 对象身份（object identity）vs 内容（content）：`void f(A& a1, A& a2)`、`f2(Derived&, Base&)` 传进来的两个引用可能指向同一对象，所以不能假设两个形参一定是不同对象；可用 `identity()` / ObjectID 比较（`p1->identity() == p2->identity()`）。
+
+### 12.5 下标运算符 `[]` 与代理类（第 15 周）
+
+- `[]` 返回引用才能作为左值；const 对象要调 const 版本（只读）：
+
+```cpp
+class string {
+    char *p;
+public:
+    string(char *p1) { p = new char[strlen(p1) + 1]; strcpy(p, p1); }
+    char& operator[](int i) { return p[i]; }               // 非 const：可读可写
+    const char operator[](int i) const { return p[i]; }    // const：只读
+    virtual ~string() { delete[] p; }
+};
+string s("aacd");   s[2] = 'b';              // ✅
+const string cs("const");   cout << cs[0];   // ✅
+cs[0] = 'D';                                 // ❌ const 版本返回 const char，是右值
+```
+
+- 二维数组目标：`data[1][2]` ≡ `data.operator[](1).operator[](2)`。难点在于 `operator[]` 只接受一个参数，无法一步定位二维下标。
+- 方案：**代理类（proxy / surrogate）** `Array1D`：外层 `operator[]` 返回「第 i 行」的代理对象（保存行首指针 `p + i * num2`），代理自己的 `operator[]` 再取列：
+
+```cpp
+class Array2D {
+public:
+    class Array1D {                       // 代理类
+        int *p;
+    public:
+        Array1D(int *p) { this->p = p; }
+        int& operator[](int index) { return p[index]; }
+        const int operator[](int index) const { return p[index]; }
+    };
+    Array2D(int n1, int n2) : num1(n1), num2(n2) { p = new int[n1 * n2]; }
+    virtual ~Array2D() { delete[] p; }
+    Array1D operator[](int index) { return p + index * num2; }
+    const Array1D operator[](int index) const { return p + index * num2; }
+private:
+    int *p;
+    int num1, num2;
+};
+Array2D data(2, 3);
+data[1][2] = 0;      // data.operator[](1).operator[](2) = 0
+```
+
+### 12.6 函数调用运算符 `()` 与函数对象（第 15 周）
+
+- 重载 `()` 使对象能像函数一样调用，称为**函数对象**（functor）：
+
+```cpp
+class Func {
+    double para;
+    int lowerBound, upperBound;
+public:
+    double operator()(double, int, int);
+};
+Func f;            // 函数对象
+f(2.4, 0, 8);      // f.operator()(2.4, 0, 8)
+```
+
+- 用 `operator()` 做二维下标可省去代理类（一次传两个下标）：
+
+```cpp
+class Array2D {
+    int n1, n2;
+    int *p;
+public:
+    Array2D(int l, int c) : n1(l), n2(c) { p = new int[n1 * n2]; }
+    virtual ~Array2D() { delete[] p; }
+    int& operator()(int i, int j) { return (p + i * n2)[j]; }
+};
+```
+
+- 标准库 `sort` 的第三个参数就是可调用对象，内部以 `comp(*it1, *it2)` 调用：
+
+```cpp
+template <class RandomAccessIterator, class Compare>
+void sort(RandomAccessIterator first, RandomAccessIterator last, Compare comp);
+```
+
+- 同一个比较逻辑的四种写法：
+
+```cpp
+bool cmpInt(int a, int b) { return a < b; }                 // 普通函数
+class CmpInt {
+public:
+    bool operator()(int a, int b) const { return a < b; }    // 函数对象
+};
+std::vector<int> items { 4, 3, 1, 2 };
+std::sort(items.begin(), items.end(), cmpInt);               // 函数指针
+std::sort(items.begin(), items.end(), CmpInt());             // 函数对象
+std::sort(items.begin(), items.end(), [](int a, int b) { return a < b; });  // Lambda
+
+std::function<bool(int, int)> f1(cmpInt);                    // 函数指针
+std::function<bool(int, int)> f2(CmpInt());                  // 函数对象
+std::function<bool(int, int)> f3([](int a, int b) { return a < b; });
+```
+
+### 12.7 函数指针 vs 函数对象（第 15 周）
+
+| 方式 | 能否保存状态 | 编译器优化 | 效率 |
+|---|---|---|---|
+| 函数指针 | 不能（仅代码地址） | 无法内联（间接调用） | 较低 |
+| 函数对象 | 能（成员变量） | 可内联 `operator()` | 高 |
+
+- 带状态的函数对象：
+
+```cpp
+class Multiply {
+    int factor;
+public:
+    Multiply(int f) : factor(f) {}
+    int operator()(int x) const { return x * factor; }
+};
+Multiply times2(2), times5(5);
+cout << times2(10);   // 20
+cout << times5(10);   // 50
+```
+
+- 函数对象是「类」，每个对象携带自己的状态（`factor`），且 `operator()` 可直接内联；函数指针既存不下状态，也只能间接调用。
+
+### 12.8 Lambda 表达式（第 15 周）
+
+- Lambda 表达式 = **创建匿名函数对象的语法糖**。编译器生成一个匿名类，捕获的变量变成成员，函数体变成 `operator()`：
+
+```cpp
+auto add5 = [base = 5](int x) { return x + base; };
+cout << add5(10);   // 15
+
+// 编译器自动生成的匿名类（示意）
+class __lambda_add5 {
+    int base;
+public:
+    __lambda_add5(int _base) : base(_base) {}
+    int operator()(int x) const { return x + base; }
+};
+```
+
+- 起源：λ 演算（lambda calculus，Alonzo Church，1930 年代）：
+
+| λ 演算表达式 | 含义（数学） | C++ 对应写法 |
+|---|---|---|
+| λx. x + 1 | 定义函数 f(x) = x + 1 | `[](int x) { return x + 1; }` |
+| (λx. x + 1)(3) | 调用函数，结果是 4 | `[](int x) { return x + 1; }(3)` |
+
+- 捕获列表：
+
+| 写法 | 含义 |
+|---|---|
+| `[]` | 不捕获任何变量 |
+| `[&]` | 以引用方式捕获所有在作用域内被用到的变量 |
+| `[=]` | 以值拷贝方式捕获所有在作用域内被用到的变量 |
+| `[=, &foo]` | 默认按值捕获，但 `foo` 按引用捕获 |
+| `[bar]` | 仅按值捕获 `bar`，不捕获其他变量 |
+
+- 典型用法——把 Lambda 传给 `std::function` 形参（回调 / 过滤）：
+
+```cpp
+vector<string> str_filter(vector<string> &vec, function<bool(string &)> matched) {
+    vector<string> result;
+    for (string tmp : vec)
+        if (matched(tmp)) result.push_back(tmp);
+    return result;
+}
+string pattern = ".com";
+vector<string> filtered = str_filter(vec, [&](string &str) {
+    if (str.find(pattern) != string::npos) return true;
+    return false;
+});
+```
+
+### 12.9 `std::function`（第 15 周）
+
+- 通用函数封装器：能存储并调用**任意可调用对象**——普通函数、函数指针、成员函数、函数对象、Lambda。
+- 用途：回调注册、事件处理、接口设计。
+- 基本用法：
+
+```cpp
+void hello() { cout << "Hello!\n"; }
+function<void()> f1 = hello;
+function<void()> f2 = []() { cout << "Hi!\n"; };
+f1();   f2();
+```
+
+- 原理（类型擦除 + 多态，课件示意）：
+
+```cpp
+struct _Base {
+    virtual void call() = 0;
+    virtual ~_Base() {}
+};
+template <class F>
+struct _Model : _Base {
+    F f;                              // 保存可调用对象
+    _Model(F func) : f(func) {}
+    void call() override { f(); }     // 多态调用点
+};
+_Base* _ptr;
+// f1._ptr->call();   f2._ptr->call();
+```
+
+  内部用「基类指针 + 模板派生类」把各种可调用对象统一到 `call()` 接口下（虚函数动态绑定，见 9.5）。
+
+### 12.10 类型转换运算符与 `explicit`（第 15 周）
+
+- 形式：`operator 类型()`（不写返回类型）——让类对象能转换成其他类型：
+
+```cpp
+class Rational {
+public:
+    Rational(int n1, int n2) { n = n1; d = n2; }
+    operator double() { return (double)n / d; }
+private:
+    int n, d;
+};
+Rational r(1, 2);
+double x = r;     // 隐式转换
+x = x + r;        // r 转成 double 后相加
+```
+
+- 作用：减少混合计算中需要定义的操作符重载函数数量（有了 `operator double`，不必再写 `operator+(double, Rational)` 一类）。
+- 常见用例：流对象转 bool——`ostream f("abc.txt"); if (f) ...`。
+- 多个转换目标会二义：
+
+```cpp
+class A {
+public:
+    operator int() { return 1; }
+    operator double() { return 2.0; }
+};
+A a;
+cout << a + 0;                        // 二义：转 int 还是 double？
+cout << static_cast<double>(a) + 0;   // 显式指定后 OK
+```
+
+- `explicit operator double()`：禁止隐式转换，只允许 `static_cast<double>(a)` 等显式用法。
+
+### 12.11 `<<` / `>>` 重载与继承下的输出（第 17 周；基础见 2.8）
 
 - 用全局（常为友元）函数重载，返回 `ostream&` 以支持链式输出：
 
@@ -1269,12 +1665,9 @@ CPoint2D a;  cout << a;
 ```
 
 - `>>` 输入同理（见 2.8）。
-
-### 12.2 继承下的输出问题：Virtualizing non-member functions
-
-- 问题：`CPoint3D : public CPoint2D` 的 `b`，`cout << b;` 调用的是基类 `operator<<`，只打印 x、y，**z 丢失**（`operator<<` 既非成员也非虚函数）。
+- 继承下的问题：`CPoint3D : public CPoint2D` 的 `b`，`cout << b;` 调用的是基类 `operator<<`，只打印 x、y，**z 丢失**（`operator<<` 既非成员也非虚函数）。
 - 方案 A：给 CPoint3D 再写一个 `operator<<` 重载（派生类多了会重复）。
-- 方案 B（推荐）：把"打印"做成虚函数，`operator<<` 只负责转发：
+- 方案 B（推荐）：把"打印"做成虚函数，`operator<<` 只负责转发（virtualizing non-member functions）：
 
 ```cpp
 class CPoint2D {
@@ -1293,21 +1686,20 @@ public:
 
 - 非成员函数不能是虚函数 → 用虚成员函数做转发；与 9.11 缺省参数问题同源。
 
-### 12.3 `operator->` / `operator*` 重载
+### 12.12 `operator->` / `operator*` 重载（第 17 周）
 
 - 见 4.9：`operator->` 按一元运算符重载；`a->f()` ≡ `a.operator->()->f()`；返回指针或另一个重载了 `operator->` 的对象；常与 `operator*` 一起重载。
 - 是 `auto_ptr`、`unique_ptr`、`shared_ptr` 等智能指针的语法基础；`AWrapper::operator->` 把成员访问转发到内部裸指针。
 
-### 12.4 重载 `new` / `delete`
+### 12.13 重载 `new` / `delete`（第 17 周）
 
 - 见 4.8：`operator new(size_t [, ...])` 返回 `void*`、静态成员、可多个重载；`operator delete(void* [, size_t])` 只能一个；placement new / nothrow new 见 4.8。
 
-### 12.5 其他运算符重载（课件散布提及）
+### 12.14 其他散落提及（第 2、4–5、7、13 周）
 
-- 4-pointer 提到可重载：`>>`、`<<`、`++`、`=`、`[]` 等；
-- 第 13 周：枚举位或 `constexpr operator|`（见 1.9）；
-- `ostream` 的 `<<` / `istream` 的 `>>` 本身就是重载（见 2.8）。
-- （运算符重载的系统讲解在提纲里；课件以 `<<`、`>>`、`->`、`new`、`delete` 为主。）
+- 第 7 周（指针部分）提到可重载：`>>`、`<<`、`++`、`=`、`[]` 等；
+- `ostream` 的 `<<` / `istream` 的 `>>` 本身就是重载（见 2.8）；
+- 第 13 周：枚举位或 `constexpr operator|`（见 1.9）。
 
 ---
 
@@ -1347,3 +1739,10 @@ public:
 | 异常 | catch 派生类在前；按引用捕获；`throw;` 重抛；`catch(...)`；未捕获 → terminate |
 | 智能指针/RAII | 析构自动释放；`operator->` 可重载；`c->f()` ≡ `c.operator->()->f()`；auto_ptr 已弃用 |
 | 运算符重载 | `operator<<` 返回 `ostream&` 支持链式；派生类输出要用虚函数转发；`new` 可多版本、`delete` 只能一个 |
+| 运算符重载规则 | 不可重载 `.` `.*` `::` `?:`；`=`、`()`、`[]`（及 `->`）必须是成员函数；至少一个操作数为自定义类型；不要重载 `&&` 和逻辑或（丢短路） |
+| `++` 重载 | 前置 `operator++()` 返回引用（左值）；后置 `operator++(int)` 带哑元参数、返回旧值 |
+| `operator=` | 默认逐成员（浅拷贝）；有指针须深拷贝 + 证同测试 `if (this == &rhs) return *this;`；赋值运算符不能继承 |
+| `operator[]` | 返回引用才能当左值；const 重载返回 `const` 值；二维数组用代理类 `Array1D` 或改用 `operator()` |
+| 函数对象 / Lambda | 函数指针不能存状态、难内联；函数对象可带成员状态、可内联；Lambda 是匿名函数对象语法糖；`[&]` 引用捕获、`[=]` 值捕获 |
+| std::function | 通用可调用对象封装（函数 / 函数对象 / Lambda 等）；内部靠 `_Base`/`_Model` 虚调用实现类型擦除 |
+| 类型转换运算符 | `operator double()` 隐式转换、减少混合运算重载；多个转换目标会二义（`a + 0`）；`explicit` 禁止隐式 |
